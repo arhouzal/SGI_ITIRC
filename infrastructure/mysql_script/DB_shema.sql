@@ -98,3 +98,5 @@ CREATE TABLE IF NOT EXISTS  evenement (
         CHECK (budget_alloue >= 0)
 ) ENGINE=InnoDB;
 
+
+
