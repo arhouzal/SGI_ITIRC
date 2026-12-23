@@ -98,5 +98,65 @@ CREATE TABLE IF NOT EXISTS  evenement (
         CHECK (budget_alloue >= 0)
 ) ENGINE=InnoDB;
 
+-- ----------------------------------------------------------------------------
+-- 6. TACHES PREPARATION (table de repartition des taches)
+-- ----------------------------------------------------------------------------
 
+CREATE TABLE IF NOT EXISTS  tache_preparation (
+    id_tache INT AUTO_INCREMENT NOT NULL,
+    id_evenement INT NOT NULL,
+    id_membre INT NOT NULL,
+    id_cellule INT NOT NULL,
+    titre_tache VARCHAR(120) NOT NULL,
+    description_tache TEXT NULL,
+    date_echeance DATE NOT NULL DEFAULT (CURRENT_DATE),
+    statut_tache ENUM('en attente', 'en cours', 'termine') NOT NULL DEFAULT 'en attente',
+    PRIMARY KEY (id_tache),
+    CONSTRAINT fk_tp_evenement
+        FOREIGN KEY (id_evenement) REFERENCES evenement(id_evenement)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT fk_tp_membre
+        FOREIGN KEY (id_membre) REFERENCES membre(id_membre)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT fk_tp_cellule
+        FOREIGN KEY (id_cellule) REFERENCES cellule(id_cellule)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT unique_tache
+        UNIQUE (id_evenement, id_membre, id_cellule, titre_tache)
+) ENGINE=InnoDB;
+
+-- ----------------------------------------------------------------------------
+-- 7. LOGS AUDIT (journalisation des modifications)
+-- ----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS logs_audit (
+    id_log INT AUTO_INCREMENT NOT NULL,
+    table_concernee VARCHAR(50) NOT NULL, -- table concernee par la modif 
+    type_action ENUM('INSERT', 'UPDATE', 'DELETE') NOT NULL, -- categorie de l operation
+    id_enregistrement VARCHAR(60) NULL, 
+    details TEXT NOT NULL, -- contient le resume de l evenement 
+    date_action DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_log)
+) ENGINE=InnoDB;
+
+-- ----------------------------------------------------------------------------
+-- 8. BASE DE DONNEE POUR LES USER + PASSWORD (stock les password hasher)
+-- ----------------------------------------------------------------------------
+
+USE itirc_sgi;
+
+CREATE TABLE IF NOT EXISTS compte_utilisateur (
+    id_compte INT AUTO_INCREMENT PRIMARY KEY,
+    id_membre INT NOT NULL UNIQUE,
+    login VARCHAR(60) NOT NULL UNIQUE,
+    mot_de_passe_hash VARCHAR(255) NOT NULL,
+    est_actif BOOLEAN NOT NULL DEFAULT TRUE,
+    CONSTRAINT fk_compte_membre
+        FOREIGN KEY (id_membre) REFERENCES membre(id_membre)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+) ENGINE=InnoDB;
 
