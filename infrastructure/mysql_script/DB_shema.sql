@@ -159,3 +159,4 @@ CREATE TABLE IF NOT EXISTS compte_utilisateur (
         ON DELETE CASCADE
         ON UPDATE CASCADE
 ) ENGINE=InnoDB;
+
