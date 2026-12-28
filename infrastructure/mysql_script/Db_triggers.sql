@@ -206,4 +206,104 @@ BEGIN
         CONCAT('Suppression cotisation ID ', OLD.id_cotisation, ' : Membre ID ', OLD.id_membre, ' (', OLD.mois, '/', OLD.annee, ' - ', OLD.montant, ' DH)')
     );
 END|
+-- ============================================================================
+-- 5. TRIGGERS SUR LA TABLE : evenement
+-- ============================================================================
 
+DROP TRIGGER IF EXISTS trg_evenement_after_insert|
+CREATE TRIGGER trg_evenement_after_insert
+AFTER INSERT ON evenement
+FOR EACH ROW
+BEGIN
+    INSERT INTO logs_audit (table_concernee, type_action, id_enregistrement, details)
+    VALUES (
+        'evenement',
+        'INSERT',
+        CAST(NEW.id_evenement AS CHAR),
+        CONCAT('Nouvel événement : ', NEW.nom_evenemnt, ' | Date: ', NEW.date_evenement, ' | Budget: ', NEW.budget_alloue, ' DH | Statut: ', NEW.satut)
+    );
+END|
+
+DROP TRIGGER IF EXISTS trg_evenement_after_update|
+CREATE TRIGGER trg_evenement_after_update
+AFTER UPDATE ON evenement
+FOR EACH ROW
+BEGIN
+    INSERT INTO logs_audit (table_concernee, type_action, id_enregistrement, details)
+    VALUES (
+        'evenement',
+        'UPDATE',
+        CAST(NEW.id_evenement AS CHAR),
+        CONCAT(
+            'Modification événement ', NEW.nom_evenemnt,
+            ' | Statut: ', OLD.satut, ' -> ', NEW.satut,
+            ' | Budget: ', OLD.budget_alloue, ' -> ', NEW.budget_alloue, ' DH'
+        )
+    );
+END|
+
+DROP TRIGGER IF EXISTS trg_evenement_after_delete|
+CREATE TRIGGER trg_evenement_after_delete
+AFTER DELETE ON evenement
+FOR EACH ROW
+BEGIN
+    INSERT INTO logs_audit (table_concernee, type_action, id_enregistrement, details)
+    VALUES (
+        'evenement',
+        'DELETE',
+        CAST(OLD.id_evenement AS CHAR),
+        CONCAT('Suppression événement : ', OLD.nom_evenemnt, ' (Date prévue: ', OLD.date_evenement, ')')
+    );
+END|
+
+-- ============================================================================
+-- 6. TRIGGERS SUR LA TABLE : tache_preparation
+-- ============================================================================
+
+DROP TRIGGER IF EXISTS trg_tache_after_insert|
+CREATE TRIGGER trg_tache_after_insert
+AFTER INSERT ON tache_preparation
+FOR EACH ROW
+BEGIN
+    INSERT INTO logs_audit (table_concernee, type_action, id_enregistrement, details)
+    VALUES (
+        'tache_preparation',
+        'INSERT',
+        CAST(NEW.id_tache AS CHAR),
+        CONCAT('Nouvelle tâche : "', NEW.titre_tache, '" | Événement ID ', NEW.id_evenement, ' | Membre ID ', NEW.id_membre, ' | Échéance: ', NEW.date_echeance)
+    );
+END|
+
+DROP TRIGGER IF EXISTS trg_tache_after_update|
+CREATE TRIGGER trg_tache_after_update
+AFTER UPDATE ON tache_preparation
+FOR EACH ROW
+BEGIN
+    INSERT INTO logs_audit (table_concernee, type_action, id_enregistrement, details)
+    VALUES (
+        'tache_preparation',
+        'UPDATE',
+        CAST(NEW.id_tache AS CHAR),
+        CONCAT(
+            'Mise à jour tâche "', NEW.titre_tache, '"',
+            ' | Statut: ', OLD.statut_tache, ' -> ', NEW.statut_tache,
+            ' | Membre ID: ', OLD.id_membre, ' -> ', NEW.id_membre
+        )
+    );
+END|
+
+DROP TRIGGER IF EXISTS trg_tache_after_delete|
+CREATE TRIGGER trg_tache_after_delete
+AFTER DELETE ON tache_preparation
+FOR EACH ROW
+BEGIN
+    INSERT INTO logs_audit (table_concernee, type_action, id_enregistrement, details)
+    VALUES (
+        'tache_preparation',
+        'DELETE',
+        CAST(OLD.id_tache AS CHAR),
+        CONCAT('Suppression tâche : "', OLD.titre_tache, '" (Événement ID ', OLD.id_evenement, ')')
+    );
+END|
+
+DELIMITER ;
