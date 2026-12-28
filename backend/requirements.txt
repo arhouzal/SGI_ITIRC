@@ -1,0 +1,21 @@
+# Dépendances backend - SGI Club ITIRC (ENSAO)
+
+# Framework API & serveur ASGI
+fastapi
+uvicorn[standard]
+
+# Configuration & validation
+pydantic
+pydantic-settings
+
+# Base de données MySQL
+mysql-connector-python
+
+# Sécurité (hachage de mots de passe & JWT)
+pwdlib[argon2]
+python-jose[cryptography]
+python-multipart
+
+# Tests automatisés
+pytest
+httpx
