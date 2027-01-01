@@ -3,6 +3,8 @@ from collections.abc import Generator
 from mysql.connector import pooling
 from app.core.config import settings
 
+
+# definition du pool des connexions que on possede 
 db_pool = pooling.MySQLConnectionPool(
     pool_name="itirc_pool",
     pool_size=5,
@@ -14,7 +16,8 @@ db_pool = pooling.MySQLConnectionPool(
     password=settings.DB_PASSWORD,
 )
 
-
+# definition de la focntion qui donne a chaque fois une connextion a la base de donnee 
+# avec le principe de yield 
 def get_db() -> Generator:
     conn = db_pool.get_connection()
     try:
