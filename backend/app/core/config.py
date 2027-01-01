@@ -30,3 +30,18 @@ class Settings(BaseSettings):
 settings = Settings()  # cree une instance que on l import ensuite partout dans le projet 
                        # from app.core.config import settings poour acceder au 
                        # settings.DB_host et settings.JWT_SECRET 
+
+#---------------- aleternatife de code ----------------------
+#def get_connection():
+#    conn = mysql.connector.connect(
+ #       host="127.0.0.1",
+  #      port=3306,
+   #     user="root",
+    #    password="ton_mot_de_passe",
+    #    database="itirc_sgi"
+ #   )
+ #   return conn
+
+
+
+
