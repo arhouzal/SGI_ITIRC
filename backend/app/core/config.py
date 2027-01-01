@@ -27,4 +27,6 @@ class Settings(BaseSettings):
     )
 
 
-settings = Settings()
+settings = Settings()  # cree une instance que on l import ensuite partout dans le projet 
+                       # from app.core.config import settings poour acceder au 
+                       # settings.DB_host et settings.JWT_SECRET 
