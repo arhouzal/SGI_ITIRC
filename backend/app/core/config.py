@@ -1,6 +1,9 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+#config.py sert à créer une seule variable globale (settings) qui 
+#regroupe tous les paramètres de ton application (connexion MySQL, JWT, etc.).
+
 # Remonte de app/core/config.py jusqu'au dossier backend pour on peut acceder au fichier .env
 BASE_DIR = Path(__file__).resolve().parents[2]
 
