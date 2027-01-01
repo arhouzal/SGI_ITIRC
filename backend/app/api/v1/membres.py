@@ -16,7 +16,7 @@ def read_membres(
     conn=Depends(get_db),
 ):
     try:
-        return get_membres(conn=conn, limit=limit, offset=offset)
+        return get_membres(conn=conn, limit=limit, offset=offset)  # fastapi transforme d une manierre automatique la liste des dic en format json 
     except MySQLError as exc:
         raise HTTPException(status_code=503, detail=f"Erreur SQL : {exc.msg}")
 
